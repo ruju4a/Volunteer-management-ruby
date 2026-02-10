@@ -5,7 +5,7 @@ class Event < ApplicationRecord
   has_many :volunteers, through: :volunteer_assignments
 
   #Enum
-  enum event_status: { open: 0, full: 1, completed: 2 }
+  enum :event_status, { open: 0, full: 1, completed: 2 }
 
   #Validate Fields
   validates :title, :description, :location, :event_date, :start_time, :end_time, presence: true
