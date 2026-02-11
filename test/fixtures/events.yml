@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: MyString
+  location: MyString
+  event_date: 2026-02-09
+  start_time: 2026-02-09 22:17:03
+  end_time: 2026-02-09 22:17:03
+  required_volunteers: 1
+  status: 1
+
+two:
+  title: MyString
+  description: MyString
+  location: MyString
+  event_date: 2026-02-09
+  start_time: 2026-02-09 22:17:03
+  end_time: 2026-02-09 22:17:03
+  required_volunteers: 1
+  status: 1
