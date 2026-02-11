@@ -1,0 +1,11 @@
+<div class="volunteers show">
+  <p><strong>Full name:</strong> <%= @volunteer.full_name %></p>
+  <p><strong>Email:</strong> <%= @volunteer.email %></p>
+  <p><strong>Username:</strong> <%= @volunteer.username %></p>
+  <p><strong>Phone:</strong> <%= @volunteer.phone %></p>
+  <p><strong>Address:</strong> <%= @volunteer.address %></p>
+  <p><strong>Skills:</strong> <%= @volunteer.skills %></p>
+  <p><strong>Total hours:</strong> <%= @volunteer.total_hours %></p>
+  <%= link_to "Edit", edit_volunteer_path(@volunteer) %> |
+  <%= link_to "Back", volunteers_path %>
+</div>

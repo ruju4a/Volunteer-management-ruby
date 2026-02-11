@@ -1,0 +1,35 @@
+<%= form_with model: assignment, url: assignment.persisted? ? assignment_path(assignment) : assignments_path, local: true do |form| %>
+  <% if assignment.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(assignment.errors.count, "error") %> prohibited this assignment from being saved:</h2>
+      <ul>
+        <% assignment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <p>
+    <%= form.label :volunteer_id, "Volunteer" %><br>
+    <%= form.collection_select :volunteer_id, Volunteer.order(:full_name), :id, :full_name, { include_blank: "Select volunteer" } %>
+  </p>
+  <p>
+    <%= form.label :event_id, "Event" %><br>
+    <%= form.collection_select :event_id, Event.order(:event_date), :id, :title, { include_blank: "Select event" } %>
+  </p>
+  <p>
+    <%= form.label :assignment_status, "Status" %><br>
+    <%= form.select :assignment_status, VolunteerAssignment.assignment_statuses.keys.map { |k| [k.humanize, k] } %>
+  </p>
+  <p>
+    <%= form.label :hours_worked %><br>
+    <%= form.number_field :hours_worked, step: 0.25, min: 0 %>
+  </p>
+  <p>
+    <%= form.label :date_logged %><br>
+    <%= form.date_field :date_logged %>
+  </p>
+  <p>
+    <%= form.submit %>
+  </p>
+<% end %>

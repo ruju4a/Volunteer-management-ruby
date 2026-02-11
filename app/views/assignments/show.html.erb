@@ -1,0 +1,9 @@
+<div class="assignments show">
+  <p><strong>Volunteer:</strong> <%= @assignment.volunteer&.full_name %></p>
+  <p><strong>Event:</strong> <%= @assignment.event&.title %></p>
+  <p><strong>Status:</strong> <%= @assignment.assignment_status %></p>
+  <p><strong>Hours worked:</strong> <%= @assignment.hours_worked %></p>
+  <p><strong>Date logged:</strong> <%= @assignment.date_logged %></p>
+  <%= link_to "Edit", edit_assignment_path(@assignment) %> |
+  <%= link_to "Back", assignments_path %>
+</div>

@@ -1,0 +1,12 @@
+<div class="events show">
+  <p><strong>Title:</strong> <%= @event.title %></p>
+  <p><strong>Description:</strong> <%= @event.description %></p>
+  <p><strong>Location:</strong> <%= @event.location %></p>
+  <p><strong>Event date:</strong> <%= @event.event_date %></p>
+  <p><strong>Start time:</strong> <%= @event.start_time&.strftime("%H:%M") %></p>
+  <p><strong>End time:</strong> <%= @event.end_time&.strftime("%H:%M") %></p>
+  <p><strong>Required volunteers:</strong> <%= @event.required_volunteers %></p>
+  <p><strong>Status:</strong> <%= @event.event_status %></p>
+  <%= link_to "Edit", edit_event_path(@event) %> |
+  <%= link_to "Back", events_path %>
+</div>
