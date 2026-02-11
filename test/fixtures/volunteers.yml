@@ -1,19 +1,19 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  username: MyString
-  password_digest: MyString
-  full_name: MyString
-  email: MyString
-  phone: MyString
-  address: MyText
-  skills: MyText
+  username: volunteer_one
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  full_name: Volunteer One
+  email: volunteer_one@example.com
+  phone: 5551231234
+  address: 1 Main St
+  skills: First aid
 
 two:
-  username: MyString
-  password_digest: MyString
-  full_name: MyString
-  email: MyString
-  phone: MyString
-  address: MyText
-  skills: MyText
+  username: volunteer_two
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  full_name: Volunteer Two
+  email: volunteer_two@example.com
+  phone: 5551239999
+  address: 2 Main St
+  skills: Logistics
