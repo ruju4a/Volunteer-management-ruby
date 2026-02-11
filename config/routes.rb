@@ -8,5 +8,11 @@ Rails.application.routes.draw do
   resources :events
   resources :assignments
 
-  root "volunteers#index"
+  # Auth (from remote)
+  root "sessions#new"
+  get "/login", to: "sessions#new"
+  post "/login", to: "sessions#create"
+  delete "/logout", to: "sessions#destroy"
+  get "/volunteer/register", to: "volunteers#new", as: :new_volunteer_registration
+  post "/volunteer/register", to: "volunteers#create", as: :volunteer_registration
 end

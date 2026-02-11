@@ -1,0 +1,37 @@
+<h1>Login</h1>
+
+<% if flash[:notice] %>
+  <p><%= flash[:notice] %></p>
+<% end %>
+
+<% if flash[:alert] %>
+  <p><%= flash[:alert] %></p>
+<% end %>
+
+<% if current_user %>
+  <p>You are logged in as <strong><%= current_user.username %></strong>.</p>
+  <%= button_to "Logout", logout_path, method: :delete %>
+<% else %>
+  <%= form_with url: login_path, scope: :session do |form| %>
+    <div>
+      <%= form.label :role, "Role" %>
+      <%= form.select :role, options_for_select([["Admin", "admin"], ["Volunteer", "volunteer"]]) %>
+    </div>
+    <div>
+      <%= form.label :username, "Username" %>
+      <%= form.text_field :username, required: true %>
+    </div>
+    <div>
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, required: true %>
+    </div>
+    <div>
+      <%= form.submit "Login" %>
+    </div>
+  <% end %>
+
+  <p>
+    New volunteer?
+    <%= link_to "Register here", new_volunteer_registration_path %>
+  </p>
+<% end %>
