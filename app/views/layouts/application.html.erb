@@ -24,6 +24,12 @@
   </head>
 
   <body>
+    <nav class="app-nav">
+      <%= link_to "Home", root_path %> |
+      <%= link_to "Volunteers", volunteers_path %> |
+      <%= link_to "Events", events_path %> |
+      <%= link_to "Assignments", assignments_path %>
+    </nav>
     <%= yield %>
   </body>
 </html>
