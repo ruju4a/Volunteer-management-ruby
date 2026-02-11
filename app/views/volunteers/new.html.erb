@@ -1,0 +1,52 @@
+<h1>Volunteer Registration</h1>
+
+<% if @volunteer.errors.any? %>
+  <div>
+    <p><%= pluralize(@volunteer.errors.count, "error") %> prevented registration:</p>
+    <ul>
+      <% @volunteer.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @volunteer, url: volunteer_registration_path do |form| %>
+  <div>
+    <%= form.label :full_name, "Full name" %>
+    <%= form.text_field :full_name, required: true %>
+  </div>
+  <div>
+    <%= form.label :username, "Username" %>
+    <%= form.text_field :username, required: true %>
+  </div>
+  <div>
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email, required: true %>
+  </div>
+  <div>
+    <%= form.label :password, "Password" %>
+    <%= form.password_field :password, required: true %>
+  </div>
+  <div>
+    <%= form.label :password_confirmation, "Confirm password" %>
+    <%= form.password_field :password_confirmation, required: true %>
+  </div>
+  <div>
+    <%= form.label :phone, "Phone" %>
+    <%= form.telephone_field :phone %>
+  </div>
+  <div>
+    <%= form.label :address, "Address" %>
+    <%= form.text_area :address, rows: 2 %>
+  </div>
+  <div>
+    <%= form.label :skills, "Skills" %>
+    <%= form.text_area :skills, rows: 2 %>
+  </div>
+  <div>
+    <%= form.submit "Create volunteer account" %>
+  </div>
+<% end %>
+
+<p><%= link_to "Back to login", login_path %></p>
