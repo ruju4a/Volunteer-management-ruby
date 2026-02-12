@@ -4,7 +4,7 @@ CSC/ECE 517 Spring 2026 — Program 2 (group project).
 
 ## Ruby version
 
-- **3.4.8** (see `.ruby-version`)
+- **3.4.x** (see `.ruby-version`; e.g. 3.4.5 or 3.4.8)
 
 ## System dependencies
 
@@ -29,29 +29,31 @@ CSC/ECE 517 Spring 2026 — Program 2 (group project).
 
 ## Running the app
 
-- Start the server:
-  ```bash
-  bin/rails server
-  ```
-- Open [http://localhost:3000](http://localhost:3000). The root path shows the **Volunteer Dashboard**.
-- **Volunteer dashboard:** [http://localhost:3000/volunteer_dashboard](http://localhost:3000/volunteer_dashboard)
-- **Admin dashboard:** [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard)
-- Scaffold CRUD: `/volunteers`, `/events`, `/assignments`
+```bash
+bin/rails server
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+- **Root** → Login page (`/`)
+- **Volunteer dashboard** → [http://localhost:3000/volunteer_dashboard](http://localhost:3000/volunteer_dashboard)
+- **Admin dashboard** → [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard)
+- **Scaffold CRUD** → `/volunteers`, `/events`, `/assignments`
 
 ## Running the test suite
 
 ```bash
 bin/rails test
-# or
-bundle exec rails test
 ```
+
+Or: `bundle exec rails test`
 
 ## Project structure (high level)
 
 - **Models:** `Volunteer`, `Admin`, `Event`, `VolunteerAssignment`
 - **Scaffolds (basic CRUD):** Volunteers, Events, Assignments
 - **Layouts:** Volunteer dashboard, Admin dashboard
-- **Routes:** Root → volunteer dashboard; `/admin/dashboard` → admin dashboard; resources for volunteers, events, assignments
+- **Auth:** Sessions (login/logout), volunteer registration
 
 ## Configuration
 
@@ -60,7 +62,7 @@ bundle exec rails test
 
 ## Deployment
 
-- The app includes Docker and [Kamal](https://kamal-deploy.org) configuration for containerized deployment. See `config/deploy.yml` and the [Kamal docs](https://kamal-deploy.org) for deployment steps.
+The app includes Docker and [Kamal](https://kamal-deploy.org) configuration. See `config/deploy.yml` and the [Kamal docs](https://kamal-deploy.org) for deployment steps.
 
 ## Contributing / group roles
 

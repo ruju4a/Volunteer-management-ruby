@@ -3,6 +3,10 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Dashboards (volunteer + admin layout)
+  get "volunteer_dashboard", to: "volunteer_dashboard#index", as: :volunteer_dashboard
+  get "admin/dashboard", to: "admin_dashboard#index", as: :admin_dashboard
+
   # Scaffold: volunteers, events, assignments
   resources :volunteers
   resources :events

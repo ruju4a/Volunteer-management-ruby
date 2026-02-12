@@ -83,9 +83,16 @@ Create one GitHub Issue per rubric item so the team can track and assign work. B
 
 ## How to create these issues on GitHub
 
-1. Open your repo on GitHub → **Issues** → **New issue**.
-2. Copy the **Title** and **Description** from each section above.
-3. Add labels (e.g. `rubric`, `scaffold`, `documentation`) if your team uses them.
+**Option A – Use issue templates (recommended)**  
+1. Open your repo on GitHub → **Issues** → **New issue**.  
+2. Click **"Get started"** next to one of the rubric templates (e.g. "[Rubric] Scaffold – Volunteers").  
+3. The title and checklist are pre-filled; edit if needed, then click **Submit new issue**.  
+4. Repeat for each rubric item (7 templates total).
+
+**Option B – Copy from this doc**  
+1. Open **Issues** → **New issue** → **Open a blank issue**.  
+2. Copy the **Title** and **Description** from each section above.  
+3. Add labels (e.g. `rubric`, `scaffold`, `documentation`) if your team uses them.  
 4. Assign to the person responsible for that rubric item if known.
 
-You can create one issue per bullet above, or one issue per numbered section, depending on how your rubric is structured.
+**Note:** Create the labels `rubric`, `scaffold`, `layout`, `documentation` in your repo (Issues → Labels) if you want them to apply when using the templates.
