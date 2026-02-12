@@ -64,8 +64,3 @@ Or: `bundle exec rails test`
 
 The app includes Docker and [Kamal](https://kamal-deploy.org) configuration. See `config/deploy.yml` and the [Kamal docs](https://kamal-deploy.org) for deployment steps.
 
-## Contributing / group roles
-
-- **Person A:** (fill in)
-- **Person B:** (fill in)
-- **Person C:** Scaffold (volunteers, events, assignments), volunteer/admin dashboard layout, README skeleton, GitHub Issues for rubric items.
