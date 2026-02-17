@@ -1,4 +1,10 @@
-<%= form_with model: volunteer, local: true do |form| %>
+<% registration_mode = [new_volunteer_registration_path, volunteer_registration_path].include?(request.path) %>
+<% form_url = if registration_mode && !volunteer.persisted?
+                volunteer_registration_path
+              else
+                volunteer
+              end %>
+<%= form_with model: volunteer, url: form_url, local: true do |form| %>
   <% if volunteer.errors.any? %>
     <div class="errors">
       <h2><%= pluralize(volunteer.errors.count, "error") %> prohibited this volunteer from being saved:</h2>

@@ -8,14 +8,23 @@
   <p><%= flash[:alert] %></p>
 <% end %>
 
+<% if flash[:registration_notice] %>
+  <script>
+    alert("<%= j flash[:registration_notice] %>");
+  </script>
+<% end %>
+
 <% if current_user %>
   <p>You are logged in as <strong><%= current_user.username %></strong>.</p>
+  <p>
+    <%= link_to "Go to dashboard", current_user.is_a?(Admin) ? admin_dashboard_path : volunteer_dashboard_path %>
+  </p>
   <%= button_to "Logout", logout_path, method: :delete %>
 <% else %>
   <%= form_with url: login_path, scope: :session do |form| %>
     <div>
       <%= form.label :role, "Role" %>
-      <%= form.select :role, options_for_select([["Admin", "admin"], ["Volunteer", "volunteer"]]) %>
+      <%= form.select :role, options_for_select([["Admin", "admin"], ["Volunteer", "volunteer"]]), {}, id: "session_role" %>
     </div>
     <div>
       <%= form.label :username, "Username" %>
@@ -30,8 +39,23 @@
     </div>
   <% end %>
 
-  <p>
+  <p id="register-link-wrapper">
     New volunteer?
     <%= link_to "Register here", new_volunteer_registration_path %>
   </p>
+
+  <script>
+    (function() {
+      const roleSelect = document.getElementById("session_role");
+      const registerWrapper = document.getElementById("register-link-wrapper");
+      if (!roleSelect || !registerWrapper) return;
+
+      const toggleRegister = () => {
+        registerWrapper.style.display = roleSelect.value === "volunteer" ? "block" : "none";
+      };
+
+      roleSelect.addEventListener("change", toggleRegister);
+      toggleRegister();
+    })();
+  </script>
 <% end %>

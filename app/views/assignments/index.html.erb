@@ -1,30 +1,101 @@
 <div class="assignments index">
   <h1>Assignments</h1>
-  <%= link_to "New assignment", new_assignment_path, class: "btn btn-primary" %>
-  <table>
-    <thead>
-      <tr>
-        <th>Volunteer</th>
-        <th>Event</th>
-        <th>Status</th>
-        <th>Hours worked</th>
-        <th>Date logged</th>
-        <th colspan="3"></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @assignments.each do |assignment| %>
+  <% if current_user.is_a?(Admin) %>
+    <%= link_to "New assignment", new_assignment_path, class: "btn btn-primary" %>
+
+    <h2>Open Events</h2>
+    <table>
+      <thead>
         <tr>
-          <td><%= assignment.volunteer&.full_name %></td>
-          <td><%= assignment.event&.title %></td>
-          <td><%= assignment.assignment_status %></td>
-          <td><%= assignment.hours_worked %></td>
-          <td><%= assignment.date_logged %></td>
-          <td><%= link_to "Show", assignment_path(assignment) %></td>
-          <td><%= link_to "Edit", edit_assignment_path(assignment) %></td>
-          <td><%= button_to "Remove", assignment_path(assignment), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Requested</th>
+          <th>Approved / Required</th>
+          <th></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @open_events.each do |event| %>
+          <tr>
+            <td><%= event.title %></td>
+            <td><%= event.event_date %></td>
+            <td><%= event.location %></td>
+            <td><%= event.volunteer_assignments.pending.count %></td>
+            <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
+            <td><%= link_to "View Requests", assignment_requests_event_path(event) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <h2>Full Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Approved / Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @full_events.each do |event| %>
+          <tr>
+            <td><%= event.title %></td>
+            <td><%= event.event_date %></td>
+            <td><%= event.location %></td>
+            <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <h2>Completed Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Completed Assignments</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @completed_events.each do |event| %>
+          <tr>
+            <td><%= event.title %></td>
+            <td><%= event.event_date %></td>
+            <td><%= event.location %></td>
+            <td><%= event.volunteer_assignments.completed.count %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <table>
+      <thead>
+        <tr>
+          <th>Volunteer</th>
+          <th>Event</th>
+          <th>Status</th>
+          <th>Hours worked</th>
+          <th>Date logged</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @assignments.each do |assignment| %>
+          <tr>
+            <td><%= assignment.volunteer&.full_name %></td>
+            <td><%= assignment.event&.title %></td>
+            <td><%= assignment.assignment_status %></td>
+            <td><%= assignment.hours_worked %></td>
+            <td><%= assignment.date_logged %></td>
+            <td><%= link_to "Show", assignment_path(assignment) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
 </div>

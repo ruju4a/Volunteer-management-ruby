@@ -24,14 +24,20 @@
   </head>
 
   <body>
-    <nav class="app-nav">
-      <%= link_to "Home", root_path %> |
-      <%= link_to "Volunteer dashboard", volunteer_dashboard_path %> |
-      <%= link_to "Admin dashboard", admin_dashboard_path %> |
-      <%= link_to "Volunteers", volunteers_path %> |
-      <%= link_to "Events", events_path %> |
-      <%= link_to "Assignments", assignments_path %>
-    </nav>
+    <% if current_user %>
+      <nav class="app-nav">
+        <%= link_to "Home", current_user.is_a?(Admin) ? admin_dashboard_path : volunteer_dashboard_path %> |
+        <% if current_user.is_a?(Admin) %>
+          <%= link_to "Admin dashboard", admin_dashboard_path %> |
+          <%= link_to "Volunteers", volunteers_path %> |
+        <% else %>
+          <%= link_to "Volunteer dashboard", volunteer_dashboard_path %> |
+        <% end %>
+        <%= link_to "Events", events_path %> |
+        <%= link_to "Assignments", assignments_path %> |
+        <%= button_to "Logout", logout_path, method: :delete, form: { class: "inline-logout" } %>
+      </nav>
+    <% end %>
     <%= yield %>
   </body>
 </html>

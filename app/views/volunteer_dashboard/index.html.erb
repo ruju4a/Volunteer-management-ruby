@@ -1,6 +1,37 @@
 <h2>Welcome to the Volunteer Dashboard</h2>
-<p>From here you can browse events and manage your assignments.</p>
-<ul>
-  <li><%= link_to "Browse events", events_path %></li>
-  <li><%= link_to "View my assignments", assignments_path %></li>
-</ul>
+<p>Open events are listed below. You can sign up directly from this page.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Date</th>
+      <th>Location</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @open_events.each do |event| %>
+      <% existing_assignment = @assignment_by_event_id[event.id] %>
+      <tr>
+        <td><%= event.title %></td>
+        <td><%= event.event_date %></td>
+        <td><%= event.location %></td>
+        <td><%= event.start_time&.strftime("%H:%M") %> - <%= event.end_time&.strftime("%H:%M") %></td>
+        <td><%= event.event_status %></td>
+        <td>
+          <% if existing_assignment.present? %>
+            Requested (<%= existing_assignment.assignment_status %>)
+          <% else %>
+            <%= button_to "Sign Up",
+                          assignments_path,
+                          method: :post,
+                          params: { volunteer_assignment: { event_id: event.id } } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

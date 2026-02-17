@@ -1,6 +1,8 @@
 <div class="volunteers index">
   <h1>Volunteers</h1>
-  <%= link_to "New volunteer", new_volunteer_path, class: "btn btn-primary" %>
+  <% if current_user.is_a?(Admin) %>
+    <%= link_to "New volunteer", new_volunteer_path, class: "btn btn-primary" %>
+  <% end %>
   <table>
     <thead>
       <tr>
@@ -19,8 +21,13 @@
           <td><%= volunteer.username %></td>
           <td><%= volunteer.phone %></td>
           <td><%= link_to "Show", volunteer %></td>
-          <td><%= link_to "Edit", edit_volunteer_path(volunteer) %></td>
-          <td><%= button_to "Remove", volunteer, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
+          <% if current_user.is_a?(Admin) %>
+            <td><%= link_to "Edit", edit_volunteer_path(volunteer) %></td>
+            <td><%= button_to "Remove", volunteer, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
+          <% else %>
+            <td></td>
+            <td></td>
+          <% end %>
         </tr>
       <% end %>
     </tbody>

@@ -1,4 +1,6 @@
 class SessionsController < ApplicationController
+  before_action :require_login, only: :destroy
+
   def new
   end
 
@@ -20,7 +22,7 @@ class SessionsController < ApplicationController
     if user&.authenticate(password)
       session[:user_type] = user.class.name
       session[:user_id] = user.id
-      redirect_to login_path, notice: "Logged in as #{user_label(user)}."
+      redirect_to dashboard_path_for(user), notice: "Logged in as #{user_label(user)}."
     else
       flash.now[:alert] = "Invalid credentials."
       render :new, status: :unprocessable_entity
@@ -40,5 +42,9 @@ class SessionsController < ApplicationController
     else
       "Volunteer #{user.username}"
     end
+  end
+
+  def dashboard_path_for(user)
+    user.is_a?(Admin) ? admin_dashboard_path : volunteer_dashboard_path
   end
 end

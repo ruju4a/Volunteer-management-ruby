@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
 class EventsController < ApplicationController
+  before_action :require_login
+  before_action :require_admin, except: %i[index show]
+  before_action :set_events, only: :index
   before_action :set_event, only: %i[show edit update destroy]
 
   # GET /events
   def index
-    @events = Event.all
   end
 
   # GET /events/1
@@ -54,5 +56,18 @@ class EventsController < ApplicationController
 
   def event_params
     params.require(:event).permit(:title, :description, :location, :event_date, :start_time, :end_time, :required_volunteers, :event_status)
+  end
+
+  def set_events
+    @events =
+      if current_user.is_a?(Volunteer)
+        Event.where.not(event_status: :completed)
+             .left_outer_joins(:volunteer_assignments)
+             .group("events.id")
+             .having("COUNT(CASE WHEN volunteer_assignments.assignment_status = ? THEN 1 END) < events.required_volunteers",
+                     VolunteerAssignment.assignment_statuses[:approved])
+      else
+        Event.all
+      end
   end
 end

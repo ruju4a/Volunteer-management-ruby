@@ -9,7 +9,11 @@ Rails.application.routes.draw do
 
   # Scaffold: volunteers, events, assignments
   resources :volunteers
-  resources :events
+  resources :events do
+    member do
+      get :assignment_requests, to: "assignments#event_requests"
+    end
+  end
   resources :assignments
 
   # Auth (from remote)
