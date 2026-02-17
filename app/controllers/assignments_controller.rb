@@ -62,6 +62,7 @@ class AssignmentsController < ApplicationController
   # GET /events/:id/assignment_requests
   def event_requests
     @event = Event.find(params[:id])
+    @assignments = @event.volunteer_assignments.includes(:volunteer).order(:created_at)
     @pending_requests = @event.volunteer_assignments.pending.includes(:volunteer)
   end
 
