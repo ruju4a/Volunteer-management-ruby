@@ -7,6 +7,15 @@
   <p><strong>End time:</strong> <%= @event.end_time&.strftime("%H:%M") %></p>
   <p><strong>Required volunteers:</strong> <%= @event.required_volunteers %></p>
   <p><strong>Status:</strong> <%= @event.event_status %></p>
-  <%= link_to "Edit", edit_event_path(@event) %> |
+  <% if current_user.is_a?(Admin) %>
+    <%= link_to "Edit", edit_event_path(@event) %> |
+    <% unless @event.completed? %>
+      <%= button_to "Mark Completed",
+                    event_path(@event),
+                    method: :patch,
+                    params: { event: { event_status: :completed } },
+                    form: { style: "display:inline;" } %> |
+    <% end %>
+  <% end %>
   <%= link_to "Back", events_path %>
 </div>

@@ -15,7 +15,7 @@
         <%= link_to "Dashboard", volunteer_dashboard_path %> |
         <%= link_to "Events", events_path %> |
         <%= link_to "My assignments", assignments_path %> |
-        <%= link_to "Admin area", admin_dashboard_path %>
+        <%= button_to "Logout", logout_path, method: :delete, form: { class: "inline-logout" } %>
       </nav>
     </header>
     <main class="dashboard-main">

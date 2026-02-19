@@ -7,6 +7,12 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_user
 
+  def require_login
+    return if current_user.present?
+
+    redirect_to login_path, alert: "Please log in first."
+  end
+
   def current_user
     return @current_user if defined?(@current_user)
 

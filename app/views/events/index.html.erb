@@ -1,6 +1,8 @@
 <div class="events index">
   <h1>Events</h1>
-  <%= link_to "New event", new_event_path, class: "btn btn-primary" %>
+  <% if current_user.is_a?(Admin) %>
+    <%= link_to "New event", new_event_path, class: "btn btn-primary" %>
+  <% end %>
   <table>
     <thead>
       <tr>
@@ -23,8 +25,13 @@
           <td><%= event.end_time&.strftime("%H:%M") %></td>
           <td><%= event.event_status %></td>
           <td><%= link_to "Show", event %></td>
-          <td><%= link_to "Edit", edit_event_path(event) %></td>
-          <td><%= button_to "Remove", event, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
+          <% if current_user.is_a?(Admin) %>
+            <td><%= link_to "Edit", edit_event_path(event) %></td>
+            <td><%= button_to "Remove", event, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
+          <% else %>
+            <td></td>
+            <td></td>
+          <% end %>
         </tr>
       <% end %>
     </tbody>
