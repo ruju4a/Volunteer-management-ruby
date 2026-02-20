@@ -1,6 +1,13 @@
 <div class="assignments edit">
-  <h1>Edit assignment</h1>
-  <%= render "form", assignment: @assignment %>
+  <h1>Edit Assignment</h1>
+
+  <%# Admin can edit any assignment if event not completed, or hours/status if event completed %>
+  <% if current_user.is_a?(Admin) %>
+    <%= render "form", assignment: @assignment %>
+  <% else %>
+    <p>You cannot edit this assignment.</p>
+  <% end %>
+
   <%= link_to "Show", assignment_path(@assignment) %> |
-  <%= link_to "Back", assignments_path %>
+  <%= link_to "Back", assignment_requests_event_path(@assignment.event) %>
 </div>

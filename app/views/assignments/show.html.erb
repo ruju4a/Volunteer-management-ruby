@@ -5,14 +5,14 @@
   <p><strong>Hours worked:</strong> <%= @assignment.hours_worked %></p>
   <p><strong>Date logged:</strong> <%= @assignment.date_logged %></p>
   <% if current_user.is_a?(Admin) %>
-    <% unless @assignment.approved? %>
+    <% unless @assignment.approved? || @assignment.completed? %>
       <%= button_to "Approve",
                     assignment_path(@assignment),
                     method: :patch,
                     params: { volunteer_assignment: { assignment_status: :approved } },
                     form: { style: "display:inline;" } %>
     <% end %>
-    <% unless @assignment.cancelled? %>
+    <% unless @assignment.cancelled? || @assignment.completed? %>
       <%= button_to "Cancel",
                     assignment_path(@assignment),
                     method: :patch,

@@ -1,0 +1,68 @@
+<h1>Assignments for <%= @event.title %></h1>
+<p>
+  <strong>Date:</strong> <%= @event.event_date %> |
+  <strong>Location:</strong> <%= @event.location %> |
+  <strong>Required Volunteers:</strong> <%= @event.required_volunteers %> |
+  <strong>Current Approved:</strong> <%= @event.approved_assignments_count %>
+</p>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Volunteer</th>
+      <th>Status</th>
+      <th>Requested At</th>
+      <th>Hours Worked</th>
+      <th>Date Logged</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @assignments.each do |assignment| %>
+      <tr>
+        <td><%= assignment.volunteer.full_name %></td>
+        <td><%= assignment.assignment_status %></td>
+        <td><%= assignment.created_at.strftime("%b %d, %Y %H:%M") %></td>
+        <td><%= assignment.hours_worked || "-" %></td>
+        <td><%= assignment.date_logged || "-" %></td>
+        <td>
+          <% if assignment.pending? && !@event.completed? %>
+            <%= button_to "Approve",
+                          assignment_path(assignment),
+                          method: :patch,
+                          params: { volunteer_assignment: { assignment_status: "approved" } },
+                          form: { style: "display:inline;" },
+                          class: "btn btn-success btn-sm" %>
+
+            <%= button_to "Cancel",
+                          assignment_path(assignment),
+                          method: :patch,
+                          params: { volunteer_assignment: { assignment_status: "cancelled" } },
+                          form: { style: "display:inline;" },
+                          class: "btn btn-danger btn-sm" %>
+          <% end %>
+
+          <% if @event.completed? && !assignment.completed? %>
+            <%= button_to "Mark Completed",
+                          assignment_path(assignment),
+                          method: :patch,
+                          params: { volunteer_assignment: { assignment_status: "completed" } },
+                          form: { style: "display:inline;" },
+                          class: "btn btn-primary btn-sm" %>
+          <% end %>
+
+          <% if assignment.completed? %>
+            <%= link_to "Edit Details",
+                        edit_assignment_path(assignment),
+                        class: "btn btn-secondary btn-sm" %>
+          <% end %>
+
+          <%= link_to "Show", assignment_path(assignment),
+                      class: "btn btn-info btn-sm ml-1" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Back to Assignments", assignments_path, class: "btn btn-secondary mt-3" %>

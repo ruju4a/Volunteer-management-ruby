@@ -2,13 +2,25 @@
 
 class VolunteersController < ApplicationController
   before_action :require_login, unless: :registration_action?
-  before_action :require_admin, except: %i[new create], unless: :registration_action?
-  before_action :require_admin, only: %i[new create], unless: :registration_action?
+  # before_action :require_admin, except: %i[new create], unless: :registration_action?
+  # before_action :require_admin, only: %i[new create], unless: :registration_action?
   before_action :set_volunteer, only: %i[show edit update destroy]
+  before_action :authorize_volunteer_access, only: %i[show edit update destroy]
 
   # GET /volunteers
+  # def index
+  #   if current_user.is_a?(Admin)
+  #     @assignments = VolunteerAssignment.all.includes(:event, :volunteer)
+  #   else
+  #     @assignments = current_user.volunteer_assignments.includes(:event)
+  #   end
+  # end
   def index
-    @volunteers = Volunteer.all
+    if current_user.is_a?(Admin)
+      @volunteers = Volunteer.all.order(:full_name)
+    else
+      redirect_to volunteer_dashboard_path, alert: "Access denied."
+    end
   end
 
   # GET /volunteers/1
@@ -51,8 +63,18 @@ class VolunteersController < ApplicationController
 
   # DELETE /volunteers/1
   def destroy
-    @volunteer.destroy
-    redirect_to volunteers_url, notice: "Volunteer was successfully removed."
+    if current_user.is_a?(Admin) || current_user == @volunteer
+      @volunteer.destroy
+
+      if current_user.is_a?(Volunteer)
+        reset_session
+        redirect_to login_path, notice: "Your account has been deleted."
+      else
+        redirect_to volunteers_path, notice: "Volunteer removed."
+      end
+    else
+      redirect_to volunteer_dashboard_path, alert: "Access denied."
+    end
   end
 
   private
@@ -62,11 +84,34 @@ class VolunteersController < ApplicationController
   end
 
   def volunteer_params
-    params.require(:volunteer).permit(:full_name, :email, :username, :phone, :address, :skills, :password, :password_confirmation)
+    if registration_action? || current_user.is_a?(Admin)
+      params.require(:volunteer).permit(
+        :full_name, :email, :username,
+        :phone, :address, :skills,
+        :password, :password_confirmation
+      )
+    else
+      params.require(:volunteer).permit(
+        :full_name,
+        :password,
+        :password_confirmation,
+        :phone,
+        :address,
+        :skills
+      )
+    end
   end
 
   def registration_action?
     request.path == new_volunteer_registration_path || request.path == volunteer_registration_path
+  end
+
+  def authorize_volunteer_access
+    return if current_user.is_a?(Admin)
+
+    unless current_user == @volunteer
+      redirect_to volunteer_dashboard_path, alert: "Access denied."
+    end
   end
 
 end

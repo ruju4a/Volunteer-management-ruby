@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   # Dashboards (volunteer + admin layout)
   get "volunteer_dashboard", to: "volunteer_dashboard#index", as: :volunteer_dashboard
   get "admin/dashboard", to: "admin_dashboard#index", as: :admin_dashboard
+  get  "admin/profile/edit", to: "admin_dashboard#edit",   as: :edit_admin_profile
+  patch "admin/profile",     to: "admin_dashboard#update", as: :admin_profile
 
   # Scaffold: volunteers, events, assignments
   resources :volunteers
@@ -14,7 +16,11 @@ Rails.application.routes.draw do
       get :assignment_requests, to: "assignments#event_requests"
     end
   end
-  resources :assignments
+  resources :assignments do
+    member do
+      patch :withdraw
+    end
+  end
 
   # Auth (from remote)
   root "sessions#new"
