@@ -5,6 +5,7 @@ class AssignmentsController < ApplicationController
   before_action :require_admin, only: %i[edit update destroy event_requests]
   before_action :set_assignment, only: %i[show edit update destroy]
   before_action :authorize_assignment_access, only: %i[show edit update destroy]
+  before_action :require_volunteer, only: [:withdraw]
 
   # GET /assignments
   def index
@@ -64,6 +65,23 @@ class AssignmentsController < ApplicationController
     @event = Event.find(params[:id])
     @assignments = @event.volunteer_assignments.includes(:volunteer).order(:created_at)
     @pending_requests = @event.volunteer_assignments.pending.includes(:volunteer)
+  end
+
+  # PATCH /assignments/:id/withdraw
+  def withdraw
+    assignment = current_user.volunteer_assignments.find(params[:id])
+
+    if assignment.completed? || assignment.event.completed?
+      redirect_to assignments_path, alert: "Cannot withdraw from a completed event."
+      return
+    end
+
+    if assignment.pending? || assignment.approved?
+      assignment.update!(assignment_status: :cancelled)
+      redirect_to assignments_path, notice: "Successfully withdrawn from event."
+    else
+      redirect_to assignments_path, alert: "Invalid withdrawal."
+    end
   end
 
   private

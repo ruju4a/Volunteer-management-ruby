@@ -6,8 +6,8 @@
   <p><strong>Address:</strong> <%= @volunteer.address %></p>
   <p><strong>Skills:</strong> <%= @volunteer.skills %></p>
   <p><strong>Total hours:</strong> <%= @volunteer.total_hours %></p>
-  <% if current_user.is_a?(Admin) %>
+  <% if current_user.is_a?(Admin) || current_user.is_a?(Volunteer) %>
     <%= link_to "Edit", edit_volunteer_path(@volunteer) %> |
   <% end %>
-  <%= link_to "Back", volunteers_path %>
+  <%= link_to "Back", volunteer_dashboard_path %>
 </div>

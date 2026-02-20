@@ -14,7 +14,11 @@ Rails.application.routes.draw do
       get :assignment_requests, to: "assignments#event_requests"
     end
   end
-  resources :assignments
+  resources :assignments do
+    member do
+      patch :withdraw
+    end
+  end
 
   # Auth (from remote)
   root "sessions#new"

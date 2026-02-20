@@ -97,6 +97,16 @@
             <td><%= assignment.hours_worked %></td>
             <td><%= assignment.date_logged %></td>
             <td><%= link_to "Show", assignment_path(assignment) %></td>
+            <%# Only allow withdraw if the assignment is pending or approved, and event not completed %>
+            <td>
+              <% if (assignment.pending? || assignment.approved?) && !assignment.event.completed? %>
+              <%= button_to "Withdraw",
+                  withdraw_assignment_path(assignment),
+                  method: :patch,
+                  data: { turbo_confirm: "Are you sure you want to withdraw?" },
+                  class: "btn btn-warning" %>
+            <% end %>
+            </td>
           </tr>
         <% end %>
       </tbody>
