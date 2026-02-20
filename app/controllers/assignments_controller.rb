@@ -97,10 +97,16 @@ class AssignmentsController < ApplicationController
   def normalized_assignment_params
     attrs = assignment_params
     if current_user.is_a?(Volunteer)
+      # Volunteers cannot set status or hours; status stays pending unless already set
       attrs[:volunteer_id] = current_user.id
       attrs[:assignment_status] = @assignment&.assignment_status || "pending"
       attrs[:hours_worked] = nil
       attrs[:date_logged] = nil
+    else
+      # Admin can update any attribute, but assignment can only be completed if event is completed
+      if attrs[:assignment_status] == "completed" && !@assignment.event.completed?
+        attrs[:assignment_status] = @assignment.assignment_status
+      end
     end
     attrs
   end

@@ -1,10 +1,12 @@
 <div class="assignments index">
   <h1>Assignments</h1>
-  <% if current_user.is_a?(Admin) %>
-    <%= link_to "New assignment", new_assignment_path, class: "btn btn-primary" %>
 
+  <% if current_user.is_a?(Admin) %>
+    <%= link_to "New Assignment", new_assignment_path, class: "btn btn-primary mb-3" %>
+
+    <!-- Open Events -->
     <h2>Open Events</h2>
-    <table>
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Title</th>
@@ -12,7 +14,7 @@
           <th>Location</th>
           <th>Requested</th>
           <th>Approved / Required</th>
-          <th></th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -23,21 +25,22 @@
             <td><%= event.location %></td>
             <td><%= event.volunteer_assignments.pending.count %></td>
             <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
-            <td><%= link_to "View Requests", assignment_requests_event_path(event) %></td>
+            <td><%= link_to "View Requests", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
 
+    <!-- Full Events -->
     <h2>Full Events</h2>
-    <table>
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Title</th>
           <th>Date</th>
           <th>Location</th>
           <th>Approved / Required</th>
-          <th></th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -47,21 +50,23 @@
             <td><%= event.event_date %></td>
             <td><%= event.location %></td>
             <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
-            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event) %></td>
+            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
 
+    <!-- Completed Events -->
     <h2>Completed Events</h2>
-    <table>
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Title</th>
           <th>Date</th>
           <th>Location</th>
           <th>Completed Assignments</th>
-          <th></th>
+          <th>Approved Assignments</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -71,21 +76,24 @@
             <td><%= event.event_date %></td>
             <td><%= event.location %></td>
             <td><%= event.volunteer_assignments.completed.count %></td>
-            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event) %></td>
+            <td><%= event.volunteer_assignments.approved.count %></td>
+            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
+
   <% else %>
-    <table>
+    <!-- Volunteer view -->
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Volunteer</th>
           <th>Event</th>
           <th>Status</th>
-          <th>Hours worked</th>
-          <th>Date logged</th>
-          <th></th>
+          <th>Hours Worked</th>
+          <th>Date Logged</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -94,18 +102,17 @@
             <td><%= assignment.volunteer&.full_name %></td>
             <td><%= assignment.event&.title %></td>
             <td><%= assignment.assignment_status %></td>
-            <td><%= assignment.hours_worked %></td>
-            <td><%= assignment.date_logged %></td>
-            <td><%= link_to "Show", assignment_path(assignment) %></td>
-            <%# Only allow withdraw if the assignment is pending or approved, and event not completed %>
+            <td><%= assignment.hours_worked || "-" %></td>
+            <td><%= assignment.date_logged || "-" %></td>
             <td>
+              <%= link_to "Show", assignment_path(assignment), class: "btn btn-info btn-sm" %>
               <% if (assignment.pending? || assignment.approved?) && !assignment.event.completed? %>
-              <%= button_to "Withdraw",
-                  withdraw_assignment_path(assignment),
-                  method: :patch,
-                  data: { turbo_confirm: "Are you sure you want to withdraw?" },
-                  class: "btn btn-warning" %>
-            <% end %>
+                <%= button_to "Withdraw",
+                              withdraw_assignment_path(assignment),
+                              method: :patch,
+                              data: { turbo_confirm: "Are you sure you want to withdraw?" },
+                              class: "btn btn-warning btn-sm ml-1" %>
+              <% end %>
             </td>
           </tr>
         <% end %>
