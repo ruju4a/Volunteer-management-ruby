@@ -63,7 +63,7 @@ class VolunteerAssignment < ApplicationRecord
     end
   
   def update_event_status
-    return if event.nil?
+    return unless event && !event.destroyed?  # safe guard
 
     event.update_status_based_on_slots
   end
