@@ -1,0 +1,30 @@
+<h2>Edit Admin Profile</h2>
+
+<%= form_with model: @admin, url: admin_profile_path, local: true do |form| %>
+  <% if @admin.errors.any? %>
+    <ul>
+      <% @admin.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </p>
+
+  <p>
+    <%= form.label :username %><br>
+    <%= form.text_field :username, readonly: true %>
+  </p>
+
+  <p>
+    <%= form.submit "Update Profile" %>
+  </p>
+<% end %>
