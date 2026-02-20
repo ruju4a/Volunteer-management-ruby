@@ -25,7 +25,12 @@
   </p>
   <p>
     <%= form.label :username %><br>
-    <%= form.text_field :username %>
+
+    <% if volunteer.persisted? %>
+      <%= form.text_field :username, readonly: true %>
+    <% else %>
+      <%= form.text_field :username %>
+    <% end %>
   </p>
   <p>
     <%= form.label :password %><br>

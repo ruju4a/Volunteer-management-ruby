@@ -8,4 +8,8 @@ class AdminDashboardController < ApplicationController
   # GET /admin/dashboard
   def index
   end
+
+  def admin_params
+    params.require(:admin).permit(:name, :email)
+  end
 end

@@ -8,6 +8,16 @@
   <p><strong>Total hours:</strong> <%= @volunteer.total_hours %></p>
   <% if current_user.is_a?(Admin) || current_user.is_a?(Volunteer) %>
     <%= link_to "Edit", edit_volunteer_path(@volunteer) %> |
+    <%= button_to "Delete Account",
+                  volunteer_path(@volunteer),
+                  method: :delete,
+                  data: { confirm: "Are you sure you want to permanently delete your account?" },
+                  class: "btn btn-danger",
+                  form: { style: "display:inline;" } %>
   <% end %>
-  <%= link_to "Back", volunteer_dashboard_path %>
+  <% if current_user.is_a?(Admin)%>
+    <%= link_to "Back", admin_dashboard_path %>
+  <% else %>
+    <%= link_to "Back", volunteer_dashboard_path %>
+  <% end %>
 </div>

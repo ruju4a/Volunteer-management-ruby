@@ -8,11 +8,18 @@ class VolunteersController < ApplicationController
   before_action :authorize_volunteer_access, only: %i[show edit update destroy]
 
   # GET /volunteers
+  # def index
+  #   if current_user.is_a?(Admin)
+  #     @assignments = VolunteerAssignment.all.includes(:event, :volunteer)
+  #   else
+  #     @assignments = current_user.volunteer_assignments.includes(:event)
+  #   end
+  # end
   def index
     if current_user.is_a?(Admin)
-      @assignments = VolunteerAssignment.all.includes(:event, :volunteer)
+      @volunteers = Volunteer.all.order(:full_name)
     else
-      @assignments = current_user.volunteer_assignments.includes(:event)
+      redirect_to volunteer_dashboard_path, alert: "Access denied."
     end
   end
 
@@ -77,7 +84,7 @@ class VolunteersController < ApplicationController
   end
 
   def volunteer_params
-    if current_user.is_a?(Admin)
+    if registration_action? || current_user.is_a?(Admin)
       params.require(:volunteer).permit(
         :full_name, :email, :username,
         :phone, :address, :skills,
