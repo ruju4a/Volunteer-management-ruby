@@ -11,8 +11,10 @@ class VolunteerAssignment < ApplicationRecord
   validate :event_must_be_open
   validate :date_logged_matches_event_date
   validate :completed_only_after_event_completed
+  validate :completed_requires_hours_and_date
   validate :hours_worked_within_event_duration
   validate :pending_not_allowed_on_existing_assignment
+  validates :volunteer, :event, presence: true
   validates :assignment_status, presence: true
   validates :hours_worked, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :volunteer_id, uniqueness: {scope: :event_id}   #Stop duplicate registrations
@@ -43,6 +45,13 @@ class VolunteerAssignment < ApplicationRecord
       errors.add(:assignment_status, "can be marked completed only after the event is completed.")
     end
 
+    def completed_requires_hours_and_date
+      return unless completed?
+
+      errors.add(:hours_worked, "must be entered when assignment is completed.") if hours_worked.blank?
+      errors.add(:date_logged, "must be entered when assignment is completed.") if date_logged.blank?
+    end
+
     def hours_worked_within_event_duration
       return if hours_worked.blank? || event.blank?
       return if event.start_time.blank? || event.end_time.blank?
@@ -63,7 +72,7 @@ class VolunteerAssignment < ApplicationRecord
     end
   
   def update_event_status
-    return if event.nil?
+    return unless event && !event.destroyed?  # safe guard
 
     event.update_status_based_on_slots
   end

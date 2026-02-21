@@ -12,7 +12,14 @@
         <th>Start time</th>
         <th>End time</th>
         <th>Status</th>
-        <th colspan="3"></th>
+        <% if current_user.is_a?(Admin) %>
+          <th>Required Volunteers</th>
+          <th>Current Volunteers</th>
+        <% end %>
+        <% if current_user.is_a?(Volunteer) %>
+          <th>Action</th>
+        <% end %>
+        <th colspan="<%= current_user.is_a?(Admin) ? 3 : 1 %>"></th>
       </tr>
     </thead>
     <tbody>
@@ -24,13 +31,27 @@
           <td><%= event.start_time&.strftime("%H:%M") %></td>
           <td><%= event.end_time&.strftime("%H:%M") %></td>
           <td><%= event.event_status %></td>
+          <% if current_user.is_a?(Admin) %>
+            <td><%= event.required_volunteers %></td>
+            <td><%= event.approved_assignments_count %></td>
+          <% end %>
+          <% if current_user.is_a?(Volunteer) %>
+            <% existing_assignment = @assignment_by_event_id[event.id] %>
+            <td>
+              <% if existing_assignment.present? %>
+                Requested (<%= existing_assignment.assignment_status %>)
+              <% else %>
+                <%= button_to "Sign Up",
+                              assignments_path,
+                              method: :post,
+                              params: { volunteer_assignment: { event_id: event.id } } %>
+              <% end %>
+            </td>
+          <% end %>
           <td><%= link_to "Show", event %></td>
           <% if current_user.is_a?(Admin) %>
             <td><%= link_to "Edit", edit_event_path(event) %></td>
             <td><%= button_to "Remove", event, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %></td>
-          <% else %>
-            <td></td>
-            <td></td>
           <% end %>
         </tr>
       <% end %>

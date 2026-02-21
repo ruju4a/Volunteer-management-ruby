@@ -40,6 +40,30 @@ Then open [http://localhost:3000](http://localhost:3000).
 - **Admin dashboard** → [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard)
 - **Scaffold CRUD** → `/volunteers`, `/events`, `/assignments`
 
+## How to access key functionality
+
+1. Volunteer sign up for an event
+   - Log in as a volunteer.
+   - Go to the **Events** page (`/events`).
+   - In the event row, click the **Sign Up** button in the **Action** column.
+
+2. Volunteer withdraw from an event
+   - Log in as a volunteer.
+   - Go to the **Assignments** page (`/assignments`).
+   - In your assignment row, click **Withdraw** (next to **Show**).
+
+3. Admin create a new event
+   - Log in as an admin.
+   - Go to the **Events** page (`/events`).
+   - Click **New event**.
+
+4. Admin log volunteer hours
+   - Log in as an admin.
+   - Go to the **Assignments** page (`/assignments`).
+   - In **Assignments By Status**, open the assignment and click **Edit**.
+   - Enter **Hours Worked** and **Date Logged**, then save.
+   - Note: hours/date logging is supported for completed assignments (after event completion).
+
 ## Running the test suite
 
 ```bash
@@ -63,4 +87,3 @@ Or: `bundle exec rails test`
 ## Deployment
 
 The app includes Docker and [Kamal](https://kamal-deploy.org) configuration. See `config/deploy.yml` and the [Kamal docs](https://kamal-deploy.org) for deployment steps.
-

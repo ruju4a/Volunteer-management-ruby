@@ -9,6 +9,8 @@
       </ul>
     </div>
   <% end %>
+
+  <!-- Volunteer field -->
   <% if current_user.is_a?(Admin) %>
     <p>
       <%= form.label :volunteer_id, "Volunteer" %><br>
@@ -20,26 +22,48 @@
       <%= current_user.full_name %>
     </p>
   <% end %>
+
+  <!-- Event field -->
   <p>
     <%= form.label :event_id, "Event" %><br>
     <%= form.collection_select :event_id, @events || Event.order(:event_date), :id, :title, { include_blank: "Select event" } %>
   </p>
+
   <% if current_user.is_a?(Admin) %>
-    <% status_options = VolunteerAssignment.assignment_statuses.keys %>
-    <% status_options = status_options - ["pending"] if assignment.persisted? %>
-    <p>
-      <%= form.label :assignment_status, "Status" %><br>
-      <%= form.select :assignment_status, status_options.map { |k| [k.humanize, k] } %>
-    </p>
-    <p>
-      <%= form.label :hours_worked %><br>
-      <%= form.number_field :hours_worked, step: 0.25, min: 0 %>
-    </p>
-    <p>
-      <%= form.label :date_logged %><br>
-      <%= form.date_field :date_logged %>
-    </p>
+    <% if assignment.event&.completed? %>
+      <!-- After event completion -->
+      <p>
+        <%= form.label :assignment_status, "Status" %><br>
+        <%= form.select :assignment_status, [["Completed", "completed"]], disabled: assignment.completed? %>
+      </p>
+      <p>
+        <%= form.label :hours_worked %><br>
+        <%= form.number_field :hours_worked, step: 0.25, min: 0 %>
+      </p>
+      <p>
+        <%= form.label :date_logged %><br>
+        <%= form.date_field :date_logged %>
+      </p>
+    <% else %>
+      <!-- Before event completion -->
+      <% status_options = VolunteerAssignment.assignment_statuses.keys - ["completed"] %>
+      <% status_options = status_options - ["pending"] if assignment.persisted? %>
+      <p>
+        <%= form.label :assignment_status, "Status" %><br>
+        <%= form.select :assignment_status, status_options.map { |k| [k.humanize, k] } %>
+      </p>
+      <!-- Hours and date not editable before event completion -->
+      <p>
+        <%= form.label :hours_worked, "Hours Worked" %><br>
+        <%= form.number_field :hours_worked, step: 0.25, min: 0, disabled: true, value: assignment.hours_worked || 0 %>
+      </p>
+      <p>
+        <%= form.label :date_logged, "Date Logged" %><br>
+        <%= form.date_field :date_logged, disabled: true, value: assignment.date_logged %>
+      </p>
+    <% end %>
   <% end %>
+
   <p>
     <%= form.submit %>
   </p>

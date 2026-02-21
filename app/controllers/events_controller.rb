@@ -69,5 +69,9 @@ class EventsController < ApplicationController
       else
         Event.all
       end
+
+    if current_user.is_a?(Volunteer)
+      @assignment_by_event_id = current_user.volunteer_assignments.index_by(&:event_id)
+    end
   end
 end

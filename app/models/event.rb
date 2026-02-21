@@ -10,7 +10,7 @@ class Event < ApplicationRecord
 
   #Validate Fields
   validates :title, :description, :location, :event_date, :start_time, :end_time, presence: true
-  validates :required_volunteers, numericality: { only_integer: true, greater_than: 0 }
+  validates :required_volunteers, presence: true, numericality: { only_integer: true, greater_than: 0 }
   validate :start_time_before_end_time
 
   def approved_assignments_count
