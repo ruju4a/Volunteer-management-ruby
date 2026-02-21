@@ -4,84 +4,84 @@
   <% if current_user.is_a?(Admin) %>
     <%= link_to "New Assignment", new_assignment_path, class: "btn btn-primary mb-3" %>
 
-    <!-- Open Events -->
-    <h2>Open Events</h2>
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Date</th>
-          <th>Location</th>
-          <th>Requested</th>
-          <th>Approved / Required</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @open_events.each do |event| %>
-          <tr>
-            <td><%= event.title %></td>
-            <td><%= event.event_date %></td>
-            <td><%= event.location %></td>
-            <td><%= event.volunteer_assignments.pending.count %></td>
-            <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
-            <td><%= link_to "View Requests", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <h2>Events By Status</h2>
+    <% @events_by_status.each do |status, events| %>
+      <h3><%= status.to_s.humanize %> Events (<%= events.size %>)</h3>
+      <% if events.any? %>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Location</th>
+              <% if status == :completed %>
+                <th>Completed Assignments</th>
+                <th>Total Hours Logged</th>
+              <% else %>
+                <th>Requested</th>
+                <th>Approved / Required</th>
+              <% end %>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% events.each do |event| %>
+              <tr>
+                <td><%= event.title %></td>
+                <td><%= event.event_date %></td>
+                <td><%= event.location %></td>
+                <% if status == :completed %>
+                  <td><%= event.volunteer_assignments.completed.count %></td>
+                  <td><%= event.volunteer_assignments.completed.sum(:hours_worked).to_f.round(2) %></td>
+                <% else %>
+                  <td><%= event.volunteer_assignments.pending.count %></td>
+                  <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
+                <% end %>
+                <td><%= link_to "Manage Assignments", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p>No <%= status %> events.</p>
+      <% end %>
+    <% end %>
 
-    <!-- Full Events -->
-    <h2>Full Events</h2>
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Date</th>
-          <th>Location</th>
-          <th>Approved / Required</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @full_events.each do |event| %>
-          <tr>
-            <td><%= event.title %></td>
-            <td><%= event.event_date %></td>
-            <td><%= event.location %></td>
-            <td><%= event.volunteer_assignments.approved.count %> / <%= event.required_volunteers %></td>
-            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-
-    <!-- Completed Events -->
-    <h2>Completed Events</h2>
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Date</th>
-          <th>Location</th>
-          <th>Completed Assignments</th>
-          <th>Approved Assignments</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @completed_events.each do |event| %>
-          <tr>
-            <td><%= event.title %></td>
-            <td><%= event.event_date %></td>
-            <td><%= event.location %></td>
-            <td><%= event.volunteer_assignments.completed.count %></td>
-            <td><%= event.volunteer_assignments.approved.count %></td>
-            <td><%= link_to "Manage Assignments", assignment_requests_event_path(event), class: "btn btn-info btn-sm" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <h2>Assignments By Status</h2>
+    <% @assignments_by_status.each do |status, assignments| %>
+      <h3><%= status.to_s.humanize %> Assignments (<%= assignments.size %>)</h3>
+      <% if assignments.any? %>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Volunteer</th>
+              <th>Event</th>
+              <th>Event Date</th>
+              <th>Hours Worked</th>
+              <th>Date Logged</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% assignments.each do |assignment| %>
+              <tr>
+                <td><%= assignment.volunteer.full_name %></td>
+                <td><%= assignment.event.title %></td>
+                <td><%= assignment.event.event_date %></td>
+                <td><%= assignment.hours_worked || "-" %></td>
+                <td><%= assignment.date_logged || "-" %></td>
+                <td>
+                  <%= link_to "Show", assignment_path(assignment), class: "btn btn-info btn-sm" %>
+                  <%= link_to "Edit", edit_assignment_path(assignment), class: "btn btn-secondary btn-sm" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p>No <%= status %> assignments.</p>
+      <% end %>
+    <% end %>
 
   <% else %>
     <!-- Volunteer view -->
@@ -111,6 +111,7 @@
                               withdraw_assignment_path(assignment),
                               method: :patch,
                               data: { turbo_confirm: "Are you sure you want to withdraw?" },
+                              form: { style: "display:inline;" },
                               class: "btn btn-warning btn-sm ml-1" %>
               <% end %>
             </td>
