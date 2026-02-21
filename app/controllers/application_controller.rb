@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
 
   ADMIN_ALLOWED_ACTIONS = {
     "AdminDashboardController" => %w[index edit update],
+    "AdminAnalyticsController" => %w[index],
     "VolunteersController" => %w[index show new create edit update destroy],
     "EventsController" => %w[index show new create edit update destroy],
     "AssignmentsController" => %w[index show new create edit update destroy event_requests],
