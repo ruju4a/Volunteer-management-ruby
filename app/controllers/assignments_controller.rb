@@ -10,9 +10,17 @@ class AssignmentsController < ApplicationController
   # GET /assignments
   def index
     if current_user.is_a?(Admin)
-      @open_events = Event.open.order(:event_date)
-      @full_events = Event.full.order(:event_date)
-      @completed_events = Event.completed.order(:event_date)
+      @events_by_status = {
+        open: Event.open.order(:event_date),
+        full: Event.full.order(:event_date),
+        completed: Event.completed.order(event_date: :desc)
+      }
+      @assignments_by_status = {
+        pending: VolunteerAssignment.pending.includes(:event, :volunteer).order(created_at: :desc),
+        approved: VolunteerAssignment.approved.includes(:event, :volunteer).order(updated_at: :desc),
+        completed: VolunteerAssignment.completed.includes(:event, :volunteer).order(updated_at: :desc),
+        cancelled: VolunteerAssignment.cancelled.includes(:event, :volunteer).order(updated_at: :desc)
+      }
     else
       @assignments = current_user.volunteer_assignments.includes(:event)
     end

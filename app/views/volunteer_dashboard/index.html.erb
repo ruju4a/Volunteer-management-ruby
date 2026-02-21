@@ -1,37 +1,58 @@
 <h2>Welcome to the Volunteer Dashboard</h2>
-<p>Open events are listed below. You can sign up directly from this page.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Title</th>
-      <th>Date</th>
-      <th>Location</th>
-      <th>Time</th>
-      <th>Status</th>
-      <th>Action</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @open_events.each do |event| %>
-      <% existing_assignment = @assignment_by_event_id[event.id] %>
+<h3>My Assigned Events</h3>
+<% if @current_assignments.any? %>
+  <table>
+    <thead>
       <tr>
-        <td><%= event.title %></td>
-        <td><%= event.event_date %></td>
-        <td><%= event.location %></td>
-        <td><%= event.start_time&.strftime("%H:%M") %> - <%= event.end_time&.strftime("%H:%M") %></td>
-        <td><%= event.event_status %></td>
-        <td>
-          <% if existing_assignment.present? %>
-            Requested (<%= existing_assignment.assignment_status %>)
-          <% else %>
-            <%= button_to "Sign Up",
-                          assignments_path,
-                          method: :post,
-                          params: { volunteer_assignment: { event_id: event.id } } %>
-          <% end %>
-        </td>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Status</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @current_assignments.each do |assignment| %>
+        <tr>
+          <td><%= assignment.event.title %></td>
+          <td><%= assignment.event.event_date %></td>
+          <td><%= assignment.event.location %></td>
+          <td><%= assignment.assignment_status %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No active assignments yet.</p>
+<% end %>
+
+<h3>My Assignment History</h3>
+<% if @assignment_history.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Hours Worked</th>
+        <th>Date Logged</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @assignment_history.each do |assignment| %>
+        <tr>
+          <td><%= assignment.event.title %></td>
+          <td><%= assignment.event.event_date %></td>
+          <td><%= assignment.assignment_status %></td>
+          <td><%= assignment.hours_worked || "-" %></td>
+          <td><%= assignment.date_logged || "-" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No history available yet.</p>
+<% end %>
+<p>
+  Open events are available on the
+  <%= link_to "Events page", events_path %>.
+</p>
