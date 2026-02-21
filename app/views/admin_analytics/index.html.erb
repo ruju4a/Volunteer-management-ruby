@@ -1,0 +1,151 @@
+<h2>Volunteer Analytics</h2>
+
+<%= form_with url: admin_analytics_path, method: :get, local: true, class: "analytics-filters" do |f| %>
+  <fieldset>
+    <legend>Filters</legend>
+    <div class="filter-row">
+      <div>
+        <%= label_tag :date_from, "Date from" %>
+        <%= date_field_tag :date_from, @date_from %>
+      </div>
+      <div>
+        <%= label_tag :date_to, "Date to" %>
+        <%= date_field_tag :date_to, @date_to %>
+      </div>
+      <div>
+        <%= label_tag :event_id, "Event" %>
+        <%= select_tag :event_id, options_from_collection_for_select(@events_for_filter, :id, :title, @event_id), include_blank: "All events" %>
+      </div>
+      <div>
+        <%= label_tag :volunteer_id, "Volunteer (optional)" %>
+        <%= select_tag :volunteer_id, options_from_collection_for_select(@volunteers_for_filter, :id, :full_name, @volunteer_id), include_blank: "All volunteers" %>
+      </div>
+      <div>
+        <%= label_tag :top_n, "Top N" %>
+        <%= number_field_tag :top_n, @top_n, min: 1, max: 100 %>
+      </div>
+    </div>
+    <%= submit_tag "Apply filters" %>
+  </fieldset>
+<% end %>
+
+<section class="analytics-section">
+  <h3>Volunteer Activity Summary</h3>
+  <p>Total events, total hours, and average hours per event per volunteer (completed assignments only).</p>
+  <% if @volunteer_activity.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Volunteer</th>
+          <th>Events participated</th>
+          <th>Total hours</th>
+          <th>Avg hours per event</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @volunteer_activity.each do |row| %>
+          <tr>
+            <td><%= link_to row[:volunteer].full_name, volunteer_path(row[:volunteer]) %></td>
+            <td><%= row[:events_count] %></td>
+            <td><%= row[:total_hours] %></td>
+            <td><%= row[:avg_hours_per_event] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No completed volunteer activity in the selected scope.</p>
+  <% end %>
+</section>
+
+<section class="analytics-section">
+  <h3>Event Participation Summary</h3>
+  <p>Number of volunteers, total hours, and average hours per volunteer per event (completed assignments only).</p>
+  <% if @event_participation.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Date</th>
+          <th>Volunteers</th>
+          <th>Total hours</th>
+          <th>Avg hours per volunteer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @event_participation.each do |row| %>
+          <tr>
+            <td><%= link_to row[:event].title, event_path(row[:event]) %></td>
+            <td><%= row[:event].event_date %></td>
+            <td><%= row[:volunteers_count] %></td>
+            <td><%= row[:total_hours] %></td>
+            <td><%= row[:avg_hours_per_volunteer] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No completed event participation in the selected scope.</p>
+  <% end %>
+</section>
+
+<section class="analytics-section">
+  <h3>Top Volunteers (top <%= @top_n %>)</h3>
+  <p>By total hours worked and by number of events participated in.</p>
+  <div class="top-volunteers-grid">
+    <div>
+      <h4>By total hours</h4>
+      <% if @top_by_hours.any? %>
+        <table>
+          <thead>
+            <tr><th>Volunteer</th><th>Total hours</th></tr>
+          </thead>
+          <tbody>
+            <% @top_by_hours.each do |row| %>
+              <tr>
+                <td><%= link_to row[:volunteer].full_name, volunteer_path(row[:volunteer]) %></td>
+                <td><%= row[:total_hours] %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p>No data in scope.</p>
+      <% end %>
+    </div>
+    <div>
+      <h4>By events participated</h4>
+      <% if @top_by_events.any? %>
+        <table>
+          <thead>
+            <tr><th>Volunteer</th><th>Events</th></tr>
+          </thead>
+          <tbody>
+            <% @top_by_events.each do |row| %>
+              <tr>
+                <td><%= link_to row[:volunteer].full_name, volunteer_path(row[:volunteer]) %></td>
+                <td><%= row[:events_count] %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p>No data in scope.</p>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section">
+  <h3>Low Participation</h3>
+  <p>Volunteers who have not completed any assignment in any event (not filtered by date/event).</p>
+  <% if @low_participation.any? %>
+    <ul>
+      <% @low_participation.each do |volunteer| %>
+        <li><%= link_to volunteer.full_name, volunteer_path(volunteer) %> (<%= volunteer.email %>)</li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Every volunteer has at least one completed assignment.</p>
+  <% end %>
+</section>
